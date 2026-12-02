@@ -3,9 +3,9 @@
 pragma solidity =0.8.25;
 
 import {Test} from "forge-std-1.17.0/src/Test.sol";
-import {DeployDeclaration, DeploySuite} from "rain-deploy-0.1.38/src/abstract/RainDeploySuitesBase.sol";
-import {LibRainDeploy} from "rain-deploy-0.1.38/src/lib/LibRainDeploy.sol";
-import {UnreleasableVersion} from "rain-deploy-0.1.38/src/lib/LibRainDeploySnapshot.sol";
+import {DeployDeclaration, DeploySuite} from "rain-deploy-0.1.46/src/abstract/RainDeploySuitesBase.sol";
+import {LibRainDeploy} from "rain-deploy-0.1.46/src/lib/LibRainDeploy.sol";
+import {UnreleasableVersion} from "rain-deploy-0.1.46/src/lib/LibRainDeploySnapshot.sol";
 import {TOFUTokenDecimalsDeploySuites} from "src/abstract/TOFUTokenDecimalsDeploySuites.sol";
 import {LibReleasedSuites} from "src/lib/LibReleasedSuites.sol";
 
@@ -25,7 +25,7 @@ contract TOFUTokenDecimalsDeploySuitesTest is TOFUTokenDecimalsDeploySuites, Tes
     /// Every release cut before `zerog` joined and not in `releasesOnZerog()`
     /// is required on the networks before it, and every other suite, the
     /// candidate included, on every declared network, `zerog` included.
-    function testReleasesAreNarrowedToTheNetworksTheyWereCutFor() external pure {
+    function testReleasesAreNarrowedToTheNetworksTheyWereCutFor() external view {
         DeployDeclaration memory d = declaration();
         DeploySuite[] memory suites = allSuites(d);
         uint256 narrowed = 0;
@@ -86,7 +86,7 @@ contract TOFUTokenDecimalsDeploySuitesTest is TOFUTokenDecimalsDeploySuites, Tes
     /// Of the releases up to the cutoff, `zerog` requires only 0.1.9, the one
     /// dispatched there: the releases before it share its address and code
     /// but are required only where they were deployed.
-    function testZerogRequiresOnlyTheReleasesDeployedThere() external pure {
+    function testZerogRequiresOnlyTheReleasesDeployedThere() external view {
         DeployDeclaration memory d = declaration();
         assertTrue(requiresSuiteOn(suiteByName(d, "tofu-token-decimals@0_1_9"), LibRainDeploy.ZEROG));
         assertFalse(requiresSuiteOn(suiteByName(d, "tofu-token-decimals@0_1_8"), LibRainDeploy.ZEROG));
@@ -98,7 +98,7 @@ contract TOFUTokenDecimalsDeploySuitesTest is TOFUTokenDecimalsDeploySuites, Tes
     /// Every tag in `releasesOnZerog()` names a frozen release cut at or
     /// before `LAST_RELEASE_BEFORE_ZEROG`, and the cutoff names one too, so
     /// neither can name a release that does not exist.
-    function testZerogTagsAndTheCutoffNameFrozenReleases() external pure {
+    function testZerogTagsAndTheCutoffNameFrozenReleases() external view {
         DeployDeclaration memory d = declaration();
         string[] memory tags = releasesOnZerog();
         assertGt(tags.length, 0);
