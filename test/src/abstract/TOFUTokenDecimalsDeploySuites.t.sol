@@ -3,9 +3,9 @@
 pragma solidity =0.8.25;
 
 import {Test} from "forge-std-1.17.0/src/Test.sol";
-import {DeployDeclaration, DeploySuite} from "rain-deploy-0.1.46/src/abstract/RainDeploySuitesBase.sol";
-import {LibRainDeploy} from "rain-deploy-0.1.46/src/lib/LibRainDeploy.sol";
-import {UnreleasableVersion} from "rain-deploy-0.1.46/src/lib/LibRainDeploySnapshot.sol";
+import {DeployDeclaration, DeploySuite} from "rain-deploy-0.1.47/src/abstract/RainDeploySuitesBase.sol";
+import {LibRainDeploy} from "rain-deploy-0.1.47/src/lib/LibRainDeploy.sol";
+import {UnreleasableVersion} from "rain-deploy-0.1.47/src/lib/LibRainDeploySnapshot.sol";
 import {TOFUTokenDecimalsDeploySuites} from "src/abstract/TOFUTokenDecimalsDeploySuites.sol";
 import {LibReleasedSuites} from "src/lib/LibReleasedSuites.sol";
 
